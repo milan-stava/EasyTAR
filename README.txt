@@ -1,0 +1,9 @@
+EasyTAR 1.0 Alpha 2 - EXPERIMENTAL, source only
+Build: put sjasmplus.exe beside build.bat; run build.bat. It rebuilds the bundled browser.
+CLEAR 24575: LOAD "" CODE: RANDOMIZE USR 41984
+P pack; D depack (ENTER on TAR in browser, then ENTER in destination directory browser; same disk only); Q quit.
+Packer 0.9 algorithm retained. Depack supports regular USTAR members and type 5 directories, implicit parents, empty directories, arbitrary member order. Exact per-run parent/name map at E000, up to 255 entries. Names are case-preserving; max 26 directory / 10 file characters. Rejects longer names, spaces, non-ASCII, absolute paths, dot/dotdot, USTAR prefix, PAX, GNU long names, links, collisions. No overwrite; stops at first error, completed files and created directories remain. Directory collision currently stops rather than auto-renaming. 26-byte directory header requires compatible patched BSDOS; user confirmed 26-character names in Alpha 1. Do not run on unpatched BSDOS or valuable disks. Source/target same disk; read calls switch directory, restore target. 16-sector shared fast buffer, 512-byte carry for half-sector archive alignment; slow tails unchanged. Progress based on physical archive reads, capped at 99 until successful end. Selected destination directory/load cursor restored on normal completion and attempted on error. FTYPE: BAS=0, TAP=6, SNA=7, Z80=8, others=3; case-insensitive. No assembled TAP, assembler unavailable, no emulator test. Memory assertions must pass at build. Test on disposable disk only.
+
+Alpha 2: browser modes 0 pack, 1 single file, 2 destination. ENTER confirms; EDIT cancels in modes 1/2. Target must be on source disk. Browser source included; old Alpha 5 binaries are not sufficient. No assembler/emulator verification of A2.
+
+Fix: archive selection accepts any BSDOS filename; TAR headers are validated during extraction.
